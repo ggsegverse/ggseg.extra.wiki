@@ -23,7 +23,7 @@ Working with vector graphics in R is possible, but we found it to be a little te
 **4. Turn GIS to data.frame**
 The GIS data may be loaded into R using OGR reading packages, and then fortified into a data.frame using ggplot2. This will create a data.frame ready for plotting!
 
-**5. Add information on regarding the polygons.
+**5. Add information on regarding the polygons.**
 Each polygon (id) in the data.frame represents on of the vectors from the svg. 
 Each of these need information on their hemispheres, side (lateral,medial etc), in addition to the name of either the topographical area or the network they belong to
 
