@@ -11,6 +11,9 @@ Creating new data.frames with atlas information, is a slightly labourious task, 
 This will need to as "flat" an image as possible. i.e. have no shading effects or the like.
 You should also know the actual number of colours the image contains for the next step.
 
+for instance:
+![Notice how the colours are flat, without any shading.](https://github.com/LCBC-UiO/ggbrain/img/yeo7.png)
+
 **2. Turning raster image to vector (svg)**
 This step requires the use of a program that can detect the contours of the colours in the raster image, and convert each into a vector.
 We have tried using online converters, Inkscape and several packages in R to do this, but by far Adobe Illustrator is the most effective in doing this.
@@ -25,8 +28,8 @@ Working with vector graphics in R is possible, but we found it to be a little te
 
 This step requires: 
 i) conversion of vector images to AutoCAD DXF (Drawing Interchange Format, or Drawing Exchange Format).
-One has plenty of options here. You can export svg images to AutoCAD DXF from Illustrator or even use any [online converter](https://cloudconvert.com/svg-to-dxf).
-ii) conversion of *DXF files into shape-files. Here we used [QGIS](https://qgis.org/en/site/forusers/download.html) a GIS Free and Open Source Software.
+One has plenty of options here. You can export svg images to AutoCAD DXF from Illustrator or even use any [online converter](https://cloudconvert.com/svg-to-dxf).  
+ii) conversion of *DXF files into shape-files. Here we used [QGIS](https://qgis.org/en/site/forusers/download.html) a GIS Free and Open Source Software.  
 
 **4. Turn GIS to data.frame**
 The GIS data may be loaded into R using OGR reading packages, and then fortified into a data.frame using ggplot2 (alternatively you can use the broom package). This will create a data.frame ready for plotting! Something like:
@@ -45,13 +48,13 @@ geobrain <- fortify(geobrain, region="GEO_ID")
 Each polygon (id) in the data.frame represents on of the vectors from the svg. 
 Each of these need information on their hemispheres, side (lateral,medial etc), in addition to the name of either the topographical area or the network they belong to. This step often requires some manual editing depending on the quality of the vectorization.
 
-As a minimum, the data.frame must contain the columns:
-lat = x-axis coordinates
-long = y-axis coordinates
-area = name of network or topographical region
-hemi = hemisphere the polygon is in
-side = which side the of the brain the polygon is viewed from (lateral, medial, axial or sagittal)
-label = the label used in the software the atlas is taken from (Freesurfer for instance has internal labels for its atlases like `lh_transverse` for left transverse in the DKT atlas.)
+As a minimum, the data.frame must contain the columns:  
+lat = x-axis coordinates  
+long = y-axis coordinates  
+area = name of network or topographical region  
+hemi = hemisphere the polygon is in  
+side = which side the of the brain the polygon is viewed from (lateral, medial, axial or sagittal)  
+label = the label used in the software the atlas is taken from (Freesurfer for instance has internal labels for its atlases like `lh_transverse` for left transverse in the DKT atlas.)  
 
 As a cherry on the cake, you can send us a label to HEX color relation so we can add an option to plot the atlas with the palette you are used to.   
 
