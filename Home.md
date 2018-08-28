@@ -26,10 +26,10 @@ If you know of any other solution that may work, please let us know, so we can t
 **3. Turn vector graphic to GIS**
 Working with vector graphics in R is possible, but we found it to be a little tedious. This is why we opted for converting the vector graphic into shape-files that use geograpical coordinates. 
 
-This step requires: 
-i) conversion of vector images to AutoCAD DXF (Drawing Interchange Format, or Drawing Exchange Format).
+This step requires:  
+**i)** conversion of vector images to AutoCAD DXF (Drawing Interchange Format, or Drawing Exchange Format).
 One has plenty of options here. You can export svg images to AutoCAD DXF from Illustrator or even use any [online converter](https://cloudconvert.com/svg-to-dxf).  
-ii) conversion of *DXF files into shape-files. Here we used [QGIS](https://qgis.org/en/site/forusers/download.html) a GIS Free and Open Source Software.  
+**ii)** conversion of *DXF files into shape-files. Here we used [QGIS](https://qgis.org/en/site/forusers/download.html) a GIS Free and Open Source Software.  
 
 **4. Turn GIS to data.frame**
 The GIS data may be loaded into R using OGR reading packages, and then fortified into a data.frame using ggplot2 (alternatively you can use the broom package). This will create a data.frame ready for plotting! Something like:
