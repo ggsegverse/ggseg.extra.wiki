@@ -12,7 +12,7 @@ This will need to as "flat" an image as possible. i.e. have no shading effects o
 You should also know the actual number of colours the image contains for the next step.
 
 for instance:
-![Notice how the colours are flat, without any shading.](https://github.com/LCBC-UiO/ggbrain/blob/master/img/yeo17.png)
+![Notice how the colours are flat, without any shading.](https://github.com/LCBC-UiO/ggbrain/blob/master/img/yeo7.png)
 
 **2. Turning raster image to vector (svg)**
 This step requires the use of a program that can detect the contours of the colours in the raster image, and convert each into a vector.
