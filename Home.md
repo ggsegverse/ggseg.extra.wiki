@@ -69,7 +69,7 @@ yourAtlas$lat = yourAtlas$lat - min(yourAtlas$lat)
 ```
 As a cherry on the cake, you can send us a label to HEX color relation so we can add an option to plot the atlas with the palette you are used to.   
 
-**6. Test your atlas ** 
+**6. Test your atlas **  
 The `ggbrain` function can take any data.frame that is in the correct format. 
 If you have successfully created a data.frame with the above columns, you can test it in the function directly, to see if it plots as expected.
 
