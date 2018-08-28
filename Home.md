@@ -12,7 +12,9 @@ This will need to as "flat" an image as possible. i.e. have no shading effects o
 You should also know the actual number of colours the image contains for the next step.
 
 for instance:
-![Notice how the colours are flat, without any shading.](https://github.com/LCBC-UiO/ggbrain/blob/master/img/yeo7.png)
+![Ideal png to start with](https://github.com/LCBC-UiO/ggbrain/blob/master/img/yeo7.png)
+Notice how the colours are flat, without any shading. Notice also how all the brains are roughly the same side, and aligned. This set-up is the ideal starting point for any cortical atlas. 
+Subcortical atlases can have very different set-up (see `aseg` and `midsagittal` for example)
 
 **2. Turning raster image to vector (svg)**
 This step requires the use of a program that can detect the contours of the colours in the raster image, and convert each into a vector.
@@ -56,5 +58,22 @@ As a minimum, the data.frame must contain the columns:
 **side** = which side the of the brain the polygon is viewed from (lateral, medial, axial or sagittal)  
 **label** = the label used in the software the atlas is taken from (Freesurfer for instance has internal labels for its atlases like `lh_transverse` for left transverse in the DKT atlas.)  
 
+Additionally, make sure that the minimum long and lat values are a close to 0 as possible. 
+This is necessary to get the `stacked` position to work.
+
+```
+yourAtlas$long = yourAtlas$long - min(yourAtlas$long)
+yourAtlas$lat = yourAtlas$lat - min(yourAtlas$lat)
+```
 As a cherry on the cake, you can send us a label to HEX color relation so we can add an option to plot the atlas with the palette you are used to.   
 
+**6. Test your atlas ** 
+The `ggbrain` function can take any data.frame that is in the correct format. 
+If you have successfully created a data.frame with the above columns, you can test it in the function directly, to see if it plots as expected.
+
+```
+ggbrain(atlas=yourAtlas)
+ggbrain(atlas=yourAtlas, position="stacked")
+ggbrain(atlas=yourAtlas, position="stacked", mapping=aes(fill=area)
+
+```
