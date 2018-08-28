@@ -12,7 +12,7 @@ This will need to as "flat" an image as possible. i.e. have no shading effects o
 You should also know the actual number of colours the image contains for the next step.
 
 for instance:
-![Notice how the colours are flat, without any shading.](https://github.com/LCBC-UiO/ggbrain/img/yeo7.png)
+![Notice how the colours are flat, without any shading.](https://github.com/LCBC-UiO/ggbrain/blob/master/img/yeo17.png)
 
 **2. Turning raster image to vector (svg)**
 This step requires the use of a program that can detect the contours of the colours in the raster image, and convert each into a vector.
@@ -49,12 +49,12 @@ Each polygon (id) in the data.frame represents on of the vectors from the svg.
 Each of these need information on their hemispheres, side (lateral,medial etc), in addition to the name of either the topographical area or the network they belong to. This step often requires some manual editing depending on the quality of the vectorization.
 
 As a minimum, the data.frame must contain the columns:  
-lat = x-axis coordinates  
-long = y-axis coordinates  
-area = name of network or topographical region  
-hemi = hemisphere the polygon is in  
-side = which side the of the brain the polygon is viewed from (lateral, medial, axial or sagittal)  
-label = the label used in the software the atlas is taken from (Freesurfer for instance has internal labels for its atlases like `lh_transverse` for left transverse in the DKT atlas.)  
+**lat** = x-axis coordinates  
+**long** = y-axis coordinates  
+**area** = name of network or topographical region  
+**hemi** = hemisphere the polygon is in  
+**side** = which side the of the brain the polygon is viewed from (lateral, medial, axial or sagittal)  
+**label** = the label used in the software the atlas is taken from (Freesurfer for instance has internal labels for its atlases like `lh_transverse` for left transverse in the DKT atlas.)  
 
 As a cherry on the cake, you can send us a label to HEX color relation so we can add an option to plot the atlas with the palette you are used to.   
 
