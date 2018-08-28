@@ -13,8 +13,10 @@ You should also know the actual number of colours the image contains for the nex
 
 for instance:
 ![Ideal png to start with](https://github.com/LCBC-UiO/ggbrain/blob/master/img/yeo7.png)
-Notice how the colours are flat, without any shading. Notice also how all the brains are roughly the same side, and aligned. This set-up is the ideal starting point for any cortical atlas. 
-Subcortical atlases can have very different set-up (see `aseg` and `midsagittal` for example)
+Notice how the colours are flat, without any shading. 
+Notice also how all the brains are roughly the same size, and aligned. 
+This set-up is the ideal starting point for any cortical atlas. 
+Subcortical atlases can have very different set-ups (see `aseg` and `midsagittal` for example)
 
 **2. Turning raster image to vector (svg)**
 This step requires the use of a program that can detect the contours of the colours in the raster image, and convert each into a vector.
@@ -75,5 +77,7 @@ If you have successfully created a data.frame with the above columns, you can te
 ggbrain(atlas=yourAtlas)
 ggbrain(atlas=yourAtlas, position="stacked")
 ggbrain(atlas=yourAtlas, position="stacked", mapping=aes(fill=area)
-
 ```
+
+You are very welcome to contact the creators of this package for assistance on any step, or advice if a certain atlas is suitable. 
+Generally, we believe that the atlases should not have too many parcellations, as increased number of colours is increasingly difficult to turn into vectors.
